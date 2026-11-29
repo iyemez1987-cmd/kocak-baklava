@@ -326,7 +326,7 @@ tr:hover td {
   border-radius: 10px;
   font-weight: 600;
   box-shadow: 0 6px 24px rgba(0, 0, 0, .2);
-  z-index: 50;
+  z-index: 1000;
 }
 .toast.hata {
   background: var(--hata);
@@ -707,7 +707,7 @@ nav button .sayac:empty {
   bottom: 0;
   left: 0;
   background: rgba(20, 30, 24, .55);
-  z-index: 40;
+  z-index: 950;
   display: flex;
   justify-content: center;
   align-items: flex-start;
@@ -721,7 +721,7 @@ nav button .sayac:empty {
   bottom: 0;
   left: 0;
   background: rgba(20, 30, 24, .55);
-  z-index: 60;
+  z-index: 960;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -848,7 +848,7 @@ nav button .sayac:empty {
   bottom: 0;
   left: 0;
   background: #0E1511;
-  z-index: 60;
+  z-index: 960;
   display: flex;
   flex-direction: column;
 }
@@ -5417,6 +5417,136 @@ label:has(#k-toplam) > span {
 .cekmece .giris-kart {
   max-width: none;
 }
+.lisans-serit {
+  margin: 0 0 14px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  background: color-mix(in srgb, #C98A12 16%, var(--kart));
+  border: 1px solid color-mix(in srgb, #C98A12 45%, transparent);
+}
+.lisans-serit.kirmizi {
+  background: color-mix(in srgb, var(--hata) 12%, var(--kart));
+  border-color: color-mix(in srgb, var(--hata) 45%, transparent);
+  color: var(--hata);
+}
+.lisans-kilit {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 900;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: color-mix(in srgb, var(--zemin) 88%, #000);
+  backdrop-filter: blur(6px);
+}
+.lisans-kilit-kart {
+  max-width: 460px;
+  width: 100%;
+  text-align: center;
+  background: var(--kart);
+  border: 1px solid var(--cizgi);
+  border-radius: 22px;
+  padding: 32px 26px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .25);
+}
+.lisans-kilit-kart h2 {
+  margin: 6px 0 8px;
+}
+.lisans-kilit-kart p {
+  color: var(--soluk);
+  margin: 0 0 20px;
+  line-height: 1.5;
+}
+.lisans-kilit-ik {
+  font-size: 42px;
+}
+.lisans-ozet {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+.lisans-ozet > div {
+  background: var(--zemin);
+  border: 1px solid var(--cizgi);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+.lisans-ozet small {
+  display: block;
+  color: var(--soluk);
+  font-size: 12px;
+}
+.lisans-ozet b {
+  font-size: 17px;
+}
+.lisans-rozet {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 700;
+  background: color-mix(in srgb, var(--yesil) 14%, var(--kart));
+  color: var(--yesil);
+}
+.lisans-rozet.sari {
+  background: color-mix(in srgb, #C98A12 18%, var(--kart));
+  color: #8A5A00;
+}
+.lisans-rozet.kirmizi {
+  background: color-mix(in srgb, var(--hata) 14%, var(--kart));
+  color: var(--hata);
+}
+.tehlike-kart {
+  border-color: color-mix(in srgb, var(--hata) 35%, var(--cizgi));
+}
+.btn.tehlike {
+  background: var(--hata);
+  border-color: var(--hata);
+  color: #fff;
+}
+.btn.tehlike:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+.sifirla-secim {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+.secim-satir {
+  display: flex !important;
+  flex-direction: row !important;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 10px 12px;
+  border: 1px solid var(--cizgi);
+  border-radius: 12px;
+  cursor: pointer;
+}
+.secim-satir input {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  flex: none;
+  min-height: 0;
+}
+.secim-satir small {
+  display: block;
+  color: var(--soluk);
+  font-weight: 400;
+  margin-top: 2px;
+}
 .ku-sol,
 .ku-sag {
   display: flex;
@@ -5849,6 +5979,7 @@ button.kaydedildi {
   <button type="button" id="kuyruk-serit" class="kuyruk-serit gizli" onclick="kuyrukAc()"></button>
 
   <main>
+    <div id="lisans-serit" class="lisans-serit gizli"></div>
     <!-- MAL KABUL -->
     <section data-sayfa="kabul">
       <h2>Mal Kabul · Yeni Parti</h2>
@@ -6507,6 +6638,24 @@ button.kaydedildi {
           <div id="pr-dara-liste"></div>
         </div>
 
+        <div class="kart" id="pr-lisans-kart">
+          <h3 style="margin:0 0 4px">Lisans</h3>
+          <div id="pr-lisans-ozet" class="lisans-ozet"></div>
+          <div class="satir" style="margin-top:12px"><button class="btn ikincil" type="button" id="pr-lisans-duzenle">Lisansı düzenle (POSİM)</button></div>
+        </div>
+
+        <div class="kart tehlike-kart" id="pr-sifirla-kart">
+          <h3 style="margin:0 0 4px">Verileri sıfırla · canlıya geçiş</h3>
+          <p class="aciklama">Deneme döneminde girilen bütün kayıtları siler: mal kabuller, partiler, etiketler, üretime verilenler, yarı mamuller, tepsiler, oda kabulleri, sevkiyatlar, siparişler, sayımlar, analizler, Dara fatura kuyruğu ve okunan iş emirleri. <b>Geri alınamaz.</b> Etiket şablonları, ayarlar, yazıcı ayarları, lisans ve Dara entegratör anahtarı kalır.</p>
+          <div class="sifirla-secim">
+            <label class="secim-satir"><input type="checkbox" id="sf-tanimlar"><span><b>Tanımları da sil</b><small>Hammaddeler, mamuller ve reçeteleri, firmalar, araçlar, şubeler, kontrol ve analiz listeleri. Gerçek tanımlar girildiyse işaretlemeyin.</small></span></label>
+            <label class="secim-satir"><input type="checkbox" id="sf-kullanicilar"><span><b>Diğer kullanıcıları sil</b><small>Siz kalırsınız; deneme ve demo hesaplarının hepsi silinir.</small></span></label>
+          </div>
+          <label style="max-width:320px;margin-top:12px"><span>Onay için büyük harflerle <b>SIFIRLA</b> yazın</span><input id="sf-onay" autocomplete="off" spellcheck="false" autocapitalize="characters" placeholder="SIFIRLA"></label>
+          <div class="satir" style="margin-top:12px"><button class="btn tehlike" type="button" id="sf-dugme" disabled>Verileri sıfırla</button></div>
+          <div id="sf-sonuc"></div>
+        </div>
+
         <div class="kart">
           <h3 style="margin:0 0 4px">Firma görünümü</h3>
           <p class="aciklama">Uygulama Koçak Baklava logosu ve baklava fotoğrafıyla gelir. Başka bir logo ya da fotoğraf yüklenirse bütün bilgisayar ve telefonlarda onlar görünür; “Kaldır” ile uygulamanınkine dönülür.</p>
@@ -6720,6 +6869,17 @@ button.kaydedildi {
   </main>
 </div>
 
+<div id="lisans-kilit" class="lisans-kilit gizli" role="alertdialog" aria-modal="true">
+  <div class="lisans-kilit-kart">
+    <div class="lisans-kilit-ik">⏳</div>
+    <h2>Lisans süresi doldu</h2>
+    <p id="lisans-kilit-yazi"></p>
+    <div class="satir" style="justify-content:center;gap:8px;flex-wrap:wrap">
+      <button class="btn" type="button" id="lisans-kilit-posim">Lisansı yenile (POSİM)</button>
+      <button class="btn ikincil" type="button" onclick="document.getElementById('cikis').click()">Çıkış</button>
+    </div>
+  </div>
+</div>
 <div id="modal" class="modal-zemin gizli">
   <div class="modal">
     <div class="modal-ust"><h3 id="modal-baslik"></h3><button class="btn ikincil kucuk" type="button" id="modal-kapat">Kapat ✕</button></div>
@@ -6837,7 +6997,7 @@ function aksiyonlariUsteAl() {
   }
 }
 aksiyonlariUsteAl();
-const SURUM = /^\d/.test("0.40.0") ? "0.40.0" : "geli\u015Ftirme";
+const SURUM = /^\d/.test("0.41.0") ? "0.41.0" : "geli\u015Ftirme";
 document.querySelectorAll(".surum-yazi").forEach((e) => {
   e.textContent = "S\xFCr\xFCm " + SURUM;
 });
@@ -10121,6 +10281,7 @@ $("ku-toplu-ac").onclick = async () => {
   topluCoz();
   const liste = topluSatirlar.filter((r) => !r.hata);
   if (!liste.length) return;
+  if (kullaniciSiniriAsildi(liste.length)) return;
   $("ku-toplu-ac").disabled = true;
   const acilan = [], hatali = [];
   for (const r of liste) {
@@ -10193,6 +10354,7 @@ $("ku-form").addEventListener("submit", async (ev) => {
       bildir("\u015Eube personeli i\xE7in \u015Fube se\xE7in.", true);
       return;
     }
+    if (kullaniciSiniriAsildi(1)) return;
     const { data, error } = await sb.functions.invoke("kullanici-olustur", { body: {
       ad: $("ku-yeni-ad").value.trim(),
       email: girisEposta($("ku-yeni-eposta").value),
@@ -12227,6 +12389,7 @@ const sablonSecenek = (bos, tur) => `<option value="">${bos}</option>` + etiketS
 async function parametreleriAc() {
   var _a, _b;
   prYaziciCiz();
+  lisansDenetle().then(lisansKartCiz);
   daraKartCiz();
   await etiketAyarlariniYukle();
   $("pr-dpi").value = String(ayar.yazici_dpi || 203);
@@ -13079,6 +13242,121 @@ document.addEventListener("keydown", (ev) => {
 });
 addEventListener("resize", yonetimMenuKapat);
 $("uygulama").querySelector("nav").addEventListener("scroll", yonetimMenuKapat);
+let lisans = null;
+const LISANS_TUR = { deneme: "Deneme", yillik: "Y\u0131ll\u0131k", surekli: "S\xFCresiz" };
+async function lisansDenetle() {
+  const { data, error } = await sb.rpc("lisans_durum");
+  if (error || !data) return;
+  lisans = data;
+  const serit = $("lisans-serit"), kilit = $("lisans-kilit");
+  const bitis = lisans.bitis ? tarih(lisans.bitis) : "";
+  serit.classList.add("gizli");
+  serit.classList.remove("kirmizi");
+  kilit.classList.add("gizli");
+  if (lisans.durum === "bitiyor" && profil && profil.rol === "yonetici") {
+    serit.innerHTML = `Lisans\u0131n\u0131z ${lisans.kalan_gun <= 0 ? "bug\xFCn" : lisans.kalan_gun + " g\xFCn sonra"} (${bitis}) bitiyor. Yenilemek i\xE7in: ${esc(lisans.iletisim)}`;
+    serit.classList.remove("gizli");
+  } else if (lisans.durum === "ek_sure") {
+    const kalan = lisans.ek_sure_gun + lisans.kalan_gun;
+    serit.innerHTML = `Lisans s\xFCresi ${bitis} tarihinde doldu. Program ${kalan <= 0 ? "yar\u0131n" : kalan + " g\xFCn sonra"} kilitlenecek. ${esc(lisans.iletisim)} ile g\xF6r\xFC\u015F\xFCn.`;
+    serit.classList.remove("gizli");
+    serit.classList.add("kirmizi");
+  } else if (lisans.durum === "doldu") {
+    $("lisans-kilit-yazi").innerHTML = `${esc(lisans.firma)} lisans\u0131 ${bitis} tarihinde sona erdi. Kay\u0131tlar\u0131n\u0131z silinmedi, hepsi duruyor. Lisans yenilenince program kald\u0131\u011F\u0131 yerden devam eder.<br><b>${esc(lisans.iletisim)}</b>`;
+    kilit.classList.remove("gizli");
+  }
+  lisansKartCiz();
+}
+setInterval(() => {
+  if (profil) lisansDenetle();
+}, 6 * 60 * 60 * 1e3);
+function lisansKartCiz() {
+  if (!$("pr-lisans-ozet")) return;
+  if (!lisans) {
+    $("pr-lisans-ozet").innerHTML = "<div><small>Durum</small><b>Okunamad\u0131</b></div>";
+    return;
+  }
+  const rozet = { gecerli: ["Ge\xE7erli", ""], bitiyor: ["Bitiyor", "sari"], ek_sure: ["Ek s\xFCrede", "kirmizi"], doldu: ["Doldu", "kirmizi"] }[lisans.durum] || ["?", ""];
+  $("pr-lisans-ozet").innerHTML = `
+    <div><small>Firma</small><b>${esc(lisans.firma)}</b></div>
+    <div><small>Durum</small><span class="lisans-rozet ${rozet[1]}">${rozet[0]}</span></div>
+    <div><small>T\xFCr</small><b>${LISANS_TUR[lisans.tur] || lisans.tur}</b></div>
+    <div><small>Biti\u015F</small><b>${lisans.bitis ? tarih(lisans.bitis) : "S\xFCresiz"}</b>${lisans.bitis ? `<small>${lisans.kalan_gun >= 0 ? lisans.kalan_gun + " g\xFCn kald\u0131" : -lisans.kalan_gun + " g\xFCn ge\xE7ti"}</small>` : ""}</div>
+    <div><small>Kullan\u0131c\u0131</small><b>${lisans.kullanici_sayisi}${lisans.kullanici_limiti ? " / " + lisans.kullanici_limiti : ""}</b><small>${lisans.kullanici_limiti ? "aktif / izin verilen" : "s\u0131n\u0131rs\u0131z"}</small></div>
+    <div><small>Destek</small><b style="font-size:15px">${esc(lisans.iletisim)}</b></div>`;
+}
+function lisansFormAc() {
+  var _a;
+  const l = lisans || {};
+  modalAc("Lisans\u0131 d\xFCzenle \xB7 POS\u0130M", `
+    <p class="aciklama" style="margin-top:0">Bu alan yaln\u0131zca POS\u0130M i\xE7indir. De\u011Fi\u015Fiklik POS\u0130M lisans koduyla kaydedilir; firman\u0131n y\xF6neticisi de bu kod olmadan lisans\u0131 de\u011Fi\u015Ftiremez.</p>
+    <div class="grid">
+      <label>Firma <input id="li-firma" value="${esc(l.firma || "")}"></label>
+      <label>Lisans t\xFCr\xFC <select id="li-tur">${Object.entries(LISANS_TUR).map(([k, v]) => `<option value="${k}"${k === l.tur ? " selected" : ""}>${v}</option>`).join("")}</select></label>
+      <label>Biti\u015F tarihi <input id="li-bitis" type="date" value="${l.bitis || ""}"></label>
+      <label>Bittikten sonra ek s\xFCre (g\xFCn) <input id="li-ek" type="number" min="0" max="60" value="${(_a = l.ek_sure_gun) != null ? _a : 7}"></label>
+      <label>Kullan\u0131c\u0131 s\u0131n\u0131r\u0131 (0 = s\u0131n\u0131rs\u0131z) <input id="li-limit" type="number" min="0" value="${l.kullanici_limiti || 0}"></label>
+      <label>Destek / ileti\u015Fim <input id="li-iletisim" value="${esc(l.iletisim || "")}" placeholder="POS\u0130M Yaz\u0131l\u0131m \xB7 0 5xx xxx xx xx"></label>
+    </div>
+    <label style="margin-top:10px">Not <input id="li-not" value="${esc(l.aciklama || "")}"></label>
+    <label style="margin-top:10px">POS\u0130M lisans kodu <input id="li-kod" autocomplete="off" spellcheck="false" autocapitalize="characters" placeholder="PSM-XXXX-XXXX-XXXX"></label>
+    <div class="satir" style="justify-content:flex-end;margin-top:14px"><button class="btn" type="button" id="li-kaydet">Lisans\u0131 kaydet</button></div>`);
+  const turDegis = () => {
+    $("li-bitis").disabled = $("li-tur").value === "surekli";
+  };
+  $("li-tur").onchange = turDegis;
+  turDegis();
+  $("li-kaydet").onclick = async () => {
+    const b = $("li-kaydet");
+    b.disabled = true;
+    const { data, error } = await sb.rpc("lisans_kaydet", {
+      p_kod: $("li-kod").value,
+      p_tur: $("li-tur").value,
+      p_bitis: $("li-bitis").value || null,
+      p_kullanici_limiti: Number($("li-limit").value) || 0,
+      p_ek_sure_gun: Number($("li-ek").value) || 0,
+      p_iletisim: $("li-iletisim").value,
+      p_aciklama: $("li-not").value,
+      p_firma: $("li-firma").value
+    });
+    b.disabled = false;
+    if (error) return bildir(hataMesaji(error), true);
+    lisans = data;
+    modalKapat();
+    bildir("Lisans kaydedildi.");
+    await lisansDenetle();
+    lisansKartCiz();
+  };
+}
+$("pr-lisans-duzenle").onclick = lisansFormAc;
+$("lisans-kilit-posim").onclick = () => {
+  lisansFormAc();
+};
+function kullaniciSiniriAsildi(eklenecek = 1) {
+  if (!lisans || !lisans.kullanici_limiti) return false;
+  if (lisans.kullanici_sayisi + eklenecek <= lisans.kullanici_limiti) return false;
+  bildir(`Lisans\u0131n\u0131z en fazla ${lisans.kullanici_limiti} aktif kullan\u0131c\u0131ya izin veriyor (\u015Fu an ${lisans.kullanici_sayisi}). Kullan\u0131lmayan birini kapat\u0131n ya da POS\u0130M ile g\xF6r\xFC\u015F\xFCn.`, true);
+  return true;
+}
+const sfDurum = () => {
+  $("sf-dugme").disabled = $("sf-onay").value.trim() !== "SIFIRLA";
+};
+$("sf-onay").addEventListener("input", sfDurum);
+$("sf-dugme").onclick = async () => {
+  if ($("sf-onay").value.trim() !== "SIFIRLA") return;
+  const b = $("sf-dugme");
+  b.disabled = true;
+  b.textContent = "Siliniyor\u2026";
+  const { data, error } = await sb.rpc("veri_sifirla", { p_onay: "SIFIRLA", p_tanimlar: $("sf-tanimlar").checked, p_kullanicilar: $("sf-kullanicilar").checked });
+  b.textContent = "Verileri s\u0131f\u0131rla";
+  $("sf-onay").value = "";
+  sfDurum();
+  if (error) return bildir(hataMesaji(error), true);
+  const s = data.silinen || {}, top = (k) => s[k] || 0;
+  $("sf-sonuc").innerHTML = `<div class="okut-durum ok" style="margin-top:12px;font-size:16px">S\u0131f\u0131rland\u0131: ${top("partiler")} parti, ${top("etiketler")} etiket, ${top("tepsiler")} tepsi, ${top("sevkiyatlar")} sevkiyat, ${top("dara_faturalar")} Dara faturas\u0131 kayd\u0131 silindi${s.urunler != null ? `; ${top("urunler")} hammadde, ${top("mamuller")} mamul, ${top("subeler")} \u015Fube tan\u0131m\u0131 silindi` : ""}${data.silinen_kullanici ? `; ${data.silinen_kullanici} kullan\u0131c\u0131 silindi` : ""}. Sayfa yenileniyor\u2026</div>`;
+  bildir("Veriler s\u0131f\u0131rland\u0131.");
+  setTimeout(() => location.reload(), 2500);
+};
 async function basla(kullaniciId, email) {
   $("k-giris").value = bugun();
   const { data: pr } = await sb.from("profiller").select("*").eq("id", kullaniciId).maybeSingle();
@@ -13092,6 +13370,7 @@ async function basla(kullaniciId, email) {
   const izin = ekranlariUygula();
   await Promise.all([urunleriYukle(), firmalariYukle(), sablonlariYukle(), subeleriYukle(), etiketAyarlariniYukle()]);
   kontrolHazirla();
+  lisansDenetle();
   if (izin.includes("kabul")) sonGirisleriYukle();
   bekleyenSay();
   kuyrukSay();
