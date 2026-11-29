@@ -2294,6 +2294,35 @@ nav button .sayac:empty {
   font-size: 13px;
   color: var(--soluk);
 }
+.giris-lisans {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--cizgi);
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 13px;
+  color: var(--soluk);
+  line-height: 1.45;
+}
+.giris-lisans .gl-ik {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+  background: color-mix(in srgb, var(--yesil) 10%, var(--kart));
+}
+.giris-lisans b {
+  color: var(--yazi);
+  font-size: 14px;
+}
+.giris-lisans .kirmizi {
+  color: var(--hata);
+  font-weight: 600;
+}
 @media (max-width: 860px) {
   #giris.giris-sahne {
     grid-template-columns: 1fr;
@@ -6035,6 +6064,7 @@ button.kaydedildi {
     <div id="g-hata" class="hata"></div>
     <button type="button" class="btn ikincil kur-dugme gizli" data-kur="1"><span data-ikon="telefon"></span>Uygulamayı telefona yükle</button>
   </form>
+  <div id="giris-lisans" class="giris-lisans gizli"></div>
  </div>
  <div class="giris-alt">İzlenebilirlik sistemi · <span class="surum-yazi"></span> · <a class="posim-imza" href="https://posimyazilim.com" target="_blank" rel="noopener">by <b>POSİM</b> Yazılım</a></div>
  </div>
@@ -7107,10 +7137,22 @@ function aksiyonlariUsteAl() {
   }
 }
 aksiyonlariUsteAl();
-const SURUM = /^\d/.test("0.42.0") ? "0.42.0" : "geli\u015Ftirme";
+const SURUM = /^\d/.test("0.42.1") ? "0.42.1" : "geli\u015Ftirme";
 document.querySelectorAll(".surum-yazi").forEach((e) => {
   e.textContent = "S\xFCr\xFCm " + SURUM;
 });
+async function girisLisansYaz() {
+  try {
+    const { data: l } = await sb.rpc("lisans_giris");
+    if (!l || !l.firma) return;
+    const bit = l.bitis ? (/* @__PURE__ */ new Date(l.bitis + "T12:00:00")).toLocaleDateString("tr-TR") : "";
+    const sorun = l.durum === "doldu" ? '<span class="kirmizi">Lisans s\xFCresi doldu</span>' : l.durum === "ek_sure" ? '<span class="kirmizi">Lisans s\xFCresi doldu, ek s\xFCrede</span>' : "";
+    $("giris-lisans").innerHTML = `<span class="gl-ik">\u{1F510}</span><span>Lisans sahibi: <b>${esc(l.firma)}</b><br>${l.lisans_no ? "Lisans no " + esc(String(l.lisans_no)) + " \xB7 " : ""}${l.tur === "surekli" || !bit ? "S\xFCresiz" : "Ge\xE7erlilik: " + bit}${sorun ? " \xB7 " + sorun : ""}<br>Lisans veren: POS\u0130M Yaz\u0131l\u0131m</span>`;
+    $("giris-lisans").classList.remove("gizli");
+  } catch (e) {
+  }
+}
+girisLisansYaz();
 function bildir(mesaj, hata = false) {
   if (!hata) kaydedildiGoster();
   else sonKaydetBtn = null;
