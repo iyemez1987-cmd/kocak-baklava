@@ -3823,7 +3823,114 @@ main > section {
   gap: 20px;
 }
 .pr-urun-kap h4 {
-  margin: 0 0 8px;
+  margin: 0;
+}
+.grp-bas {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.grp {
+  border: 1px solid var(--cizgi);
+  border-radius: 14px;
+  margin-bottom: 10px;
+  background: var(--kart);
+  overflow: hidden;
+}
+.grp-ust {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 12px;
+  align-items: center;
+  padding: 10px 12px;
+}
+.grp-ad {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--yazi);
+  text-align: left;
+}
+.grp-ad b {
+  font-size: 15px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.grp-ad .sayi {
+  flex: none;
+  font-size: 12px;
+  color: var(--soluk);
+  background: var(--zemin);
+  border: 1px solid var(--cizgi);
+  border-radius: 99px;
+  padding: 1px 8px;
+}
+.grp-ad .ok {
+  flex: none;
+  transition: transform .15s;
+  color: var(--soluk);
+}
+.grp.acik .grp-ad .ok {
+  transform: rotate(90deg);
+}
+.grp-ic {
+  display: none;
+  border-top: 1px dashed var(--cizgi);
+  padding: 6px 12px 10px;
+  background: var(--zemin);
+}
+.grp.acik .grp-ic {
+  display: block;
+}
+.grp-urun {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+  padding: 6px 0;
+  font-size: 14px;
+}
+.grp-urun + .grp-urun {
+  border-top: 1px solid var(--cizgi);
+}
+.grp-urun small {
+  color: var(--soluk);
+  font-size: 12px;
+  display: block;
+}
+.grp-urun-bas {
+  font-size: 11px;
+  color: var(--soluk);
+  text-transform: uppercase;
+  letter-spacing: .4px;
+  padding: 6px 0 2px;
+}
+.grp-yeni {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.grp-yeni input {
+  flex: 1;
+  min-width: 0;
+  min-height: 38px;
+}
+@media (max-width: 760px) {
+  .grp-urun {
+    grid-template-columns: 1fr;
+  }
+  .grp-ust {
+    grid-template-columns: 1fr;
+  }
 }
 .pr-urun-kap select {
   min-height: 36px;
@@ -5510,6 +5617,12 @@ label:has(#k-toplam) > span {
 .pgrup-gizli {
   display: none !important;
 }
+#pr-menu button:not(.aktif):hover {
+  color: var(--yazi);
+}
+#pr-menu button:not(.aktif):hover small {
+  color: var(--soluk);
+}
 #pr-menu button {
   align-items: flex-start;
   justify-content: flex-start;
@@ -6847,11 +6960,11 @@ button.kaydedildi {
         </form>
 
         <div data-pgrup="yazici" class="kart">
-          <h3 style="margin:0 0 4px">Ürüne göre etiket</h3>
-          <p class="aciklama">Her hammadde ve mamul için hangi etiketin basılacağını seçin. Seçim anında kaydedilir. “Varsayılan” seçili olanlar genel ayardaki etiketi kullanır.</p>
+          <h3 style="margin:0 0 4px">Gruba göre etiket</h3>
+          <p class="aciklama">Etiket ürün grubuna göre seçilir: bir gruba etiket verdiğinizde o gruptaki bütün ürünler o etiketle basılır. Grubun içini açıp ürünü başka gruba taşıyabilir ya da tek bir ürüne kendi etiketini verebilirsiniz. Seçimler anında kaydedilir.</p>
           <div class="pr-urun-kap">
-            <div><h4>Hammaddeler</h4><div id="pr-urunler"></div></div>
-            <div><h4>Mamuller (tepsiler)</h4><div id="pr-mamuller"></div></div>
+            <div><div class="grp-bas"><h4>Hammadde grupları</h4><button type="button" class="btn kucuk ikincil" data-grup-yeni="urun">+ Yeni grup</button></div><div id="pr-urunler"></div></div>
+            <div><div class="grp-bas"><h4>Mamul grupları (tepsiler)</h4><button type="button" class="btn kucuk ikincil" data-grup-yeni="mamul">+ Yeni grup</button></div><div id="pr-mamuller"></div></div>
           </div>
         </div>
       </div>
@@ -7137,7 +7250,7 @@ function aksiyonlariUsteAl() {
   }
 }
 aksiyonlariUsteAl();
-const SURUM = /^\d/.test("0.43.0") ? "0.43.0" : "geli\u015Ftirme";
+const SURUM = /^\d/.test("0.44.0") ? "0.44.0" : "geli\u015Ftirme";
 document.querySelectorAll(".surum-yazi").forEach((e) => {
   e.textContent = "S\xFCr\xFCm " + SURUM;
 });
@@ -7288,10 +7401,13 @@ function kodAyikla(s) {
 }
 const sablonUygun = (s, tur) => s.tur === "hepsi" || (s.tur || "hammadde") === tur;
 function sablonBul(v, tur, secim = "oto") {
-  var _a, _b, _c, _d;
+  var _a, _b;
   let s = secim && secim !== "oto" ? etiketSablonlari.find((x) => x.id === Number(secim) && sablonUygun(x, tur)) : null;
   if (!s) {
-    const id = tur === "tepsi" ? (_b = (_a = mamulListesi.find((m) => m.id === v.mamul_id)) == null ? void 0 : _a.etiket_sablon_id) != null ? _b : ayar.varsayilan_tepsi_sablon : (_d = (_c = urunler.find((u) => u.id === v.urun_id)) == null ? void 0 : _c.etiket_sablon_id) != null ? _d : ayar.varsayilan_hammadde_sablon;
+    const ge = ayar.grup_etiket || {};
+    const m = tur === "tepsi" ? mamulListesi.find((x) => x.id === v.mamul_id) : urunler.find((u) => u.id === v.urun_id);
+    const grupSablon = m ? tur === "tepsi" ? (ge.mamul || {})[m.grup || ""] : (ge.urun || {})[m.kategori || ""] : null;
+    const id = (_b = (_a = m == null ? void 0 : m.etiket_sablon_id) != null ? _a : grupSablon) != null ? _b : tur === "tepsi" ? ayar.varsayilan_tepsi_sablon : ayar.varsayilan_hammadde_sablon;
     s = etiketSablonlari.find((x) => x.id === Number(id));
   }
   return s || etiketSablonlari.find((x) => x.aktif && sablonUygun(x, tur)) || YEDEK_SABLON;
@@ -12562,7 +12678,16 @@ async function parametreleriAc() {
   }
 }
 function sablonListesiCiz() {
-  const kullanan = (id) => urunler.filter((u) => u.etiket_sablon_id === id).length + mamulListesi.filter((m) => m.etiket_sablon_id === id).length + (ayar.varsayilan_hammadde_sablon == id ? urunler.filter((u) => !u.etiket_sablon_id).length : 0) + (ayar.varsayilan_tepsi_sablon == id ? mamulListesi.filter((m) => !m.etiket_sablon_id).length : 0);
+  const ge = ayar.grup_etiket || {};
+  const cozUrun = (u) => {
+    var _a, _b;
+    return (_b = (_a = u.etiket_sablon_id) != null ? _a : (ge.urun || {})[u.kategori || ""]) != null ? _b : ayar.varsayilan_hammadde_sablon;
+  };
+  const cozMamul = (m) => {
+    var _a, _b;
+    return (_b = (_a = m.etiket_sablon_id) != null ? _a : (ge.mamul || {})[m.grup || ""]) != null ? _b : ayar.varsayilan_tepsi_sablon;
+  };
+  const kullanan = (id) => urunler.filter((u) => u.aktif && cozUrun(u) == id).length + mamulListesi.filter((m) => m.aktif !== false && cozMamul(m) == id).length;
   const yerAd = { otomatik: "Otomatik", yan: "QR solda", alt: "QR \xFCstte" };
   $("pr-sablon-liste").innerHTML = etiketSablonlari.length ? `<table><tr><th>\u015Eablon</th><th>Kullan\u0131m yeri</th><th>\xD6l\xE7\xFC (mm)</th><th>Yerle\u015Fim</th><th>Bilgiler</th><th>QR</th><th>Yaz\u0131c\u0131</th><th>Kullanan</th><th>Durum</th><th></th></tr>
     ${etiketSablonlari.map((s) => `<tr><td><b>${esc(s.ad)}</b></td><td>${{ hammadde: "Depo (hammadde)", tepsi: "Baklava odas\u0131 (tepsi)", hepsi: "\u0130kisi de" }[s.tur || "hammadde"]}</td><td class="mono">${sayi(s.genislik_mm)} \xD7 ${sayi(s.yukseklik_mm)}</td><td>${yerAd[s.yerlesim]}</td>
@@ -12574,18 +12699,111 @@ function sablonListesiCiz() {
       <td><span class="rozet ${s.aktif ? "" : "pasif"}">${s.aktif ? "Aktif" : "Pasif"}</span></td>
       <td><button class="btn kucuk ikincil" type="button" data-sablon-duzenle="${s.id}">D\xFCzenle</button></td></tr>`).join("")}</table>` : '<div class="bos">Hen\xFCz \u015Fablon yok.</div>';
 }
+const grupAcik = /* @__PURE__ */ new Set();
+let grupYeniTur = null;
+const grupEk = { urun: [], mamul: [] };
+const GRUPSUZ = "Grupsuz";
+function grupAlan(tur) {
+  return tur === "urun" ? "kategori" : "grup";
+}
+function grupListe(tur) {
+  const liste = tur === "urun" ? urunler.filter((u) => u.aktif) : mamulListesi.filter((m) => m.aktif !== false);
+  const ad = (x) => (x[grupAlan(tur)] || "").trim() || GRUPSUZ;
+  const ge = (ayar.grup_etiket || {})[tur] || {};
+  const adlar = [.../* @__PURE__ */ new Set([...liste.map(ad), ...Object.keys(ge), ...grupEk[tur]])].sort((x, y) => x === GRUPSUZ ? 1 : y === GRUPSUZ ? -1 : x.localeCompare(y, "tr"));
+  return { liste, ad, adlar, ge };
+}
 function urunEtiketleriCiz() {
-  const satir = (tur, x, ek) => `<tr><td>${esc(x.ad)} <span style="color:var(--soluk);font-size:13px">${esc(ek || "")}</span></td>
-    <td style="width:55%"><select data-etiket-ata="${tur}" data-id="${x.id}">${sablonSecenek("Varsay\u0131lan", tur === "urun" ? "hammadde" : "tepsi")}</select></td></tr>`;
-  $("pr-urunler").innerHTML = `<table>${urunler.filter((u) => u.aktif).map((u) => satir("urun", u, u.kod)).join("") || '<tr><td class="bos">\xDCr\xFCn yok</td></tr>'}</table>`;
-  $("pr-mamuller").innerHTML = `<table>${mamulListesi.filter((m) => m.aktif !== false).map((m) => satir("mamul", m, m.dara_kod)).join("") || '<tr><td class="bos">Mamul yok</td></tr>'}</table>`;
-  document.querySelectorAll("[data-etiket-ata]").forEach((sel) => {
-    var _a, _b;
-    const liste = sel.dataset.etiketAta === "urun" ? urunler : mamulListesi;
-    sel.value = (_b = (_a = liste.find((x) => x.id == sel.dataset.id)) == null ? void 0 : _a.etiket_sablon_id) != null ? _b : "";
+  ["urun", "mamul"].forEach((tur) => {
+    const { liste, ad, adlar, ge } = grupListe(tur), sTur = tur === "urun" ? "hammadde" : "tepsi";
+    const kutu2 = $(tur === "urun" ? "pr-urunler" : "pr-mamuller");
+    const yeni = grupYeniTur === tur ? `<form class="grp-yeni" data-grup-form="${tur}"><input placeholder="Grup ad\u0131, \xF6rn. \u015E\xF6biyet" maxlength="40" required><button class="btn kucuk" type="submit">Ekle</button><button class="btn kucuk ikincil" type="button" data-grup-vazgec>Vazge\xE7</button></form>` : "";
+    const grupSec = (x) => `<select data-grup-ata="${tur}" data-id="${x.id}">${adlar.filter((g) => g !== GRUPSUZ).map((g) => `<option${g === ad(x) ? " selected" : ""}>${esc(g)}</option>`).join("")}<option value=""${ad(x) === GRUPSUZ ? " selected" : ""}>\u2014 Grupsuz \u2014</option></select>`;
+    kutu2.innerHTML = yeni + (adlar.map((g) => {
+      const icindekiler = liste.filter((x) => ad(x) === g), anahtar = tur + ":" + g;
+      return `<div class="grp${grupAcik.has(anahtar) ? " acik" : ""}">
+        <div class="grp-ust"><button type="button" class="grp-ad" data-grup-ac="${esc(anahtar)}"><span class="ok">\u203A</span><b>${esc(g)}</b><span class="sayi">${icindekiler.length}</span></button>
+          ${g === GRUPSUZ ? `<span class="aciklama" style="margin:0">Genel ayardaki etiket</span>` : `<select data-grup-etiket="${tur}" data-grup="${esc(g)}">${sablonSecenek("Genel ayardaki etiket", sTur)}</select>`}</div>
+        <div class="grp-ic">${icindekiler.length ? `<div class="grp-urun grp-urun-bas"><span>\xDCr\xFCn</span><span>Grubu</span><span>Kendi etiketi</span></div>` + icindekiler.map((x) => `<div class="grp-urun"><span>${esc(x.ad)}<small>${esc((tur === "urun" ? x.kod : x.dara_kod) || "")}</small></span>${grupSec(x)}<select data-etiket-ata="${tur}" data-id="${x.id}">${sablonSecenek("Grubun etiketi", sTur)}</select></div>`).join("") : '<p class="aciklama" style="margin:6px 0">Bu grupta \xFCr\xFCn yok. Bir \xFCr\xFCn\xFC buraya almak i\xE7in ba\u015Fka gruptaki \xFCr\xFCn\xFCn "Grubu" se\xE7imini de\u011Fi\u015Ftirin.</p>'}</div></div>`;
+    }).join("") || '<p class="bos">\xDCr\xFCn yok</p>');
+    kutu2.querySelectorAll("[data-grup-etiket]").forEach((sel) => {
+      var _a;
+      sel.value = (_a = ge[sel.dataset.grup]) != null ? _a : "";
+    });
+    kutu2.querySelectorAll("[data-etiket-ata]").forEach((sel) => {
+      var _a, _b;
+      sel.value = (_b = (_a = liste.find((x) => x.id == sel.dataset.id)) == null ? void 0 : _a.etiket_sablon_id) != null ? _b : "";
+    });
+    const f = kutu2.querySelector("[data-grup-form] input");
+    if (f) f.focus();
   });
 }
+$("ku-param").addEventListener("click", (ev) => {
+  const ac = ev.target.closest("[data-grup-ac]");
+  if (ac) {
+    const k = ac.dataset.grupAc;
+    grupAcik.has(k) ? grupAcik.delete(k) : grupAcik.add(k);
+    ac.closest(".grp").classList.toggle("acik");
+    return;
+  }
+  const yeni = ev.target.closest("[data-grup-yeni]");
+  if (yeni) {
+    grupYeniTur = yeni.dataset.grupYeni;
+    urunEtiketleriCiz();
+    return;
+  }
+  if (ev.target.closest("[data-grup-vazgec]")) {
+    grupYeniTur = null;
+    urunEtiketleriCiz();
+  }
+});
+$("ku-param").addEventListener("submit", (ev) => {
+  const f = ev.target.closest("[data-grup-form]");
+  if (!f) return;
+  ev.preventDefault();
+  const tur = f.dataset.grupForm, ad = f.querySelector("input").value.trim().replace(/\s+/g, " ");
+  if (!ad) return;
+  if (!grupListe(tur).adlar.some((g) => g.toLocaleLowerCase("tr") === ad.toLocaleLowerCase("tr"))) grupEk[tur].push(ad);
+  grupYeniTur = null;
+  grupAcik.add(tur + ":" + ad);
+  urunEtiketleriCiz();
+  bildir(`"${ad}" grubu eklendi. \xDCr\xFCnleri bu gruba almak i\xE7in \xFCr\xFCn\xFCn "Grubu" se\xE7imini de\u011Fi\u015Ftirin, sonra gruba etiket verin.`);
+});
+async function grupEtiketKaydet(tur, grup, sablon) {
+  const ge = JSON.parse(JSON.stringify(ayar.grup_etiket || {}));
+  ge[tur] = ge[tur] || {};
+  if (sablon) ge[tur][grup] = sablon;
+  else delete ge[tur][grup];
+  const { error } = await sb.from("ayarlar").upsert({ anahtar: "grup_etiket", deger: ge, updated_at: (/* @__PURE__ */ new Date()).toISOString() });
+  if (error) {
+    bildir(hataMesaji(error), true);
+    return false;
+  }
+  ayar.grup_etiket = ge;
+  return true;
+}
 $("ku-param").addEventListener("change", async (ev) => {
+  const ge = ev.target.closest("[data-grup-etiket]");
+  if (ge) {
+    if (await grupEtiketKaydet(ge.dataset.grupEtiket, ge.dataset.grup, ge.value ? Number(ge.value) : null)) {
+      bildir(`"${ge.dataset.grup}" grubunun etiketi kaydedildi.`);
+      sablonListesiCiz();
+    }
+    return;
+  }
+  const ga = ev.target.closest("[data-grup-ata]");
+  if (ga) {
+    const tur2 = ga.dataset.grupAta, id2 = Number(ga.dataset.id), alan = grupAlan(tur2), yeni = ga.value || null;
+    const { error: error2 } = await sb.from(tur2 === "urun" ? "urunler" : "mamuller").update({ [alan]: yeni }).eq("id", id2);
+    if (error2) return bildir(hataMesaji(error2), true);
+    const x2 = (tur2 === "urun" ? urunler : mamulListesi).find((y) => y.id === id2);
+    if (x2) x2[alan] = yeni;
+    if (yeni) grupAcik.add(tur2 + ":" + yeni);
+    urunEtiketleriCiz();
+    bildir(`${x2 ? x2.ad : "\xDCr\xFCn"} \u2192 ${yeni || "Grupsuz"}`);
+    sablonListesiCiz();
+    return;
+  }
   const sel = ev.target.closest("[data-etiket-ata]");
   if (!sel) return;
   const tur = sel.dataset.etiketAta, id = Number(sel.dataset.id), sablon = sel.value ? Number(sel.value) : null;
@@ -12593,7 +12811,7 @@ $("ku-param").addEventListener("change", async (ev) => {
   if (error) return bildir(hataMesaji(error), true);
   const x = (tur === "urun" ? urunler : mamulListesi).find((y) => y.id === id);
   if (x) x.etiket_sablon_id = sablon;
-  bildir("Etiket se\xE7imi kaydedildi.");
+  bildir(sablon ? "\xDCr\xFCn\xFCn kendi etiketi kaydedildi." : "\xDCr\xFCn art\u0131k grubunun etiketini kullan\u0131yor.");
   sablonListesiCiz();
 });
 $("pr-akis-kaydet").onclick = async () => {
