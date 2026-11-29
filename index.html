@@ -7012,7 +7012,7 @@ button.kaydedildi {
 <div id="lisans-kilit" class="lisans-kilit gizli" role="alertdialog" aria-modal="true">
   <div class="lisans-kilit-kart">
     <div class="lisans-kilit-ik">⏳</div>
-    <h2>Lisans süresi doldu</h2>
+    <h2>Bulut hizmetinin süresi doldu</h2>
     <p id="lisans-kilit-yazi"></p>
     <div class="satir" style="justify-content:center;gap:8px;flex-wrap:wrap">
       <button class="btn" type="button" id="lisans-kilit-posim">Lisansı yenile (POSİM)</button>
@@ -7137,7 +7137,7 @@ function aksiyonlariUsteAl() {
   }
 }
 aksiyonlariUsteAl();
-const SURUM = /^\d/.test("0.42.1") ? "0.42.1" : "geli\u015Ftirme";
+const SURUM = /^\d/.test("0.43.0") ? "0.43.0" : "geli\u015Ftirme";
 document.querySelectorAll(".surum-yazi").forEach((e) => {
   e.textContent = "S\xFCr\xFCm " + SURUM;
 });
@@ -7146,8 +7146,8 @@ async function girisLisansYaz() {
     const { data: l } = await sb.rpc("lisans_giris");
     if (!l || !l.firma) return;
     const bit = l.bitis ? (/* @__PURE__ */ new Date(l.bitis + "T12:00:00")).toLocaleDateString("tr-TR") : "";
-    const sorun = l.durum === "doldu" ? '<span class="kirmizi">Lisans s\xFCresi doldu</span>' : l.durum === "ek_sure" ? '<span class="kirmizi">Lisans s\xFCresi doldu, ek s\xFCrede</span>' : "";
-    $("giris-lisans").innerHTML = `<span class="gl-ik">\u{1F510}</span><span>Lisans sahibi: <b>${esc(l.firma)}</b><br>${l.lisans_no ? "Lisans no " + esc(String(l.lisans_no)) + " \xB7 " : ""}${l.tur === "surekli" || !bit ? "S\xFCresiz" : "Ge\xE7erlilik: " + bit}${sorun ? " \xB7 " + sorun : ""}<br>Lisans veren: POS\u0130M Yaz\u0131l\u0131m</span>`;
+    const sorun = l.durum === "doldu" ? '<span class="kirmizi">s\xFCresi doldu</span>' : l.durum === "ek_sure" ? '<span class="kirmizi">s\xFCresi doldu, ek s\xFCrede</span>' : "";
+    $("giris-lisans").innerHTML = `<span class="gl-ik">\u{1F510}</span><span>Yaz\u0131l\u0131m lisans\u0131: <b>${esc(l.firma)}</b>${l.lisans_no ? " \xB7 No " + esc(String(l.lisans_no)) : ""}<br>${bit ? "Bulut hizmeti: " + bit + " tarihine kadar" : "Bulut hizmeti: s\xFCresiz"}${sorun ? " \xB7 " + sorun : ""}<br>POS\u0130M Yaz\u0131l\u0131m</span>`;
     $("giris-lisans").classList.remove("gizli");
   } catch (e) {
   }
@@ -13406,16 +13406,21 @@ async function lisansDenetle() {
   serit.classList.remove("kirmizi");
   kilit.classList.add("gizli");
   if (lisans.durum === "bitiyor" && profil && profil.rol === "yonetici") {
-    serit.innerHTML = `Lisans\u0131n\u0131z ${lisans.kalan_gun <= 0 ? "bug\xFCn" : lisans.kalan_gun + " g\xFCn sonra"} (${bitis}) bitiyor. Yenilemek i\xE7in: ${esc(lisans.iletisim)}`;
+    serit.innerHTML = `Bulut hizmeti ${lisans.kalan_gun <= 0 ? "bug\xFCn" : lisans.kalan_gun + " g\xFCn sonra"} (${bitis}) bitiyor. Yenilemek i\xE7in: ${esc(lisans.iletisim)}`;
     serit.classList.remove("gizli");
   } else if (lisans.durum === "ek_sure") {
     const kalan = lisans.ek_sure_gun + lisans.kalan_gun;
-    serit.innerHTML = `Lisans s\xFCresi ${bitis} tarihinde doldu. Program ${kalan <= 0 ? "yar\u0131n" : kalan + " g\xFCn sonra"} kilitlenecek. ${esc(lisans.iletisim)} ile g\xF6r\xFC\u015F\xFCn.`;
+    serit.innerHTML = `Bulut hizmetinin s\xFCresi ${bitis} tarihinde doldu. Program ${kalan <= 0 ? "yar\u0131n" : kalan + " g\xFCn sonra"} kilitlenecek. ${esc(lisans.iletisim)} ile g\xF6r\xFC\u015F\xFCn.`;
     serit.classList.remove("gizli");
     serit.classList.add("kirmizi");
   } else if (lisans.durum === "doldu") {
-    $("lisans-kilit-yazi").innerHTML = `${esc(lisans.firma)} lisans\u0131 ${bitis} tarihinde sona erdi. Kay\u0131tlar\u0131n\u0131z silinmedi, hepsi duruyor. Lisans yenilenince program kald\u0131\u011F\u0131 yerden devam eder.<br><b>${esc(lisans.iletisim)}</b>`;
+    $("lisans-kilit-yazi").innerHTML = `${esc(lisans.firma)} bulut hizmetinin s\xFCresi ${bitis || ""} tarihinde sona erdi. Yaz\u0131l\u0131m lisans\u0131 sizindir ve kay\u0131tlar\u0131n\u0131z\u0131n hepsi duruyor. Bulut hizmeti yenilenince program kald\u0131\u011F\u0131 yerden devam eder.<br><b>${esc(lisans.iletisim)}</b>`;
     kilit.classList.remove("gizli");
+  }
+  if (serit.classList.contains("gizli") && profil && profil.rol === "yonetici" && (lisans.bakim_durum === "bitti" || lisans.bakim_durum === "bitiyor")) {
+    const bb = lisans.bakim_bitis ? tarih(lisans.bakim_bitis) : "";
+    serit.innerHTML = lisans.bakim_durum === "bitti" ? `Bak\u0131m s\xFCresi ${bb} tarihinde doldu. Program \xE7al\u0131\u015Fmaya devam eder; g\xFCncelleme ve destek i\xE7in ${esc(lisans.iletisim)} ile g\xF6r\xFC\u015F\xFCn.` : `Bak\u0131m s\xFCresi ${lisans.bakim_kalan_gun <= 0 ? "bug\xFCn" : lisans.bakim_kalan_gun + " g\xFCn sonra"} (${bb}) bitiyor. ${esc(lisans.iletisim)}`;
+    serit.classList.remove("gizli");
   }
   lisansKartCiz();
 }
@@ -13429,15 +13434,17 @@ function lisansKartCiz() {
     return;
   }
   const rozet = { gecerli: ["Ge\xE7erli", ""], bitiyor: ["Bitiyor", "sari"], ek_sure: ["Ek s\xFCrede", "kirmizi"], doldu: ["Doldu", "kirmizi"] }[lisans.durum] || ["?", ""];
+  const bakimRozet = { gecerli: ["Ge\xE7erli", ""], bitiyor: ["Bitiyor", "sari"], bitti: ["Bitti", "kirmizi"] }[lisans.bakim_durum];
+  const alan = lisans.alan_mb == null ? "\u2013" : lisans.alan_mb >= 1024 ? (lisans.alan_mb / 1024).toFixed(1).replace(".", ",") + " GB" : Math.round(lisans.alan_mb) + " MB";
   $("pr-lisans-ozet").innerHTML = `
-    <div><small>Firma</small><b>${esc(lisans.firma)}</b></div>
-    <div><small>Durum</small><span class="lisans-rozet ${rozet[1]}">${rozet[0]}</span></div>
-    <div><small>T\xFCr</small><b>${LISANS_TUR[lisans.tur] || lisans.tur}</b></div>
-    <div><small>Biti\u015F</small><b>${lisans.bitis ? tarih(lisans.bitis) : "S\xFCresiz"}</b>${lisans.bitis ? `<small>${lisans.kalan_gun >= 0 ? lisans.kalan_gun + " g\xFCn kald\u0131" : -lisans.kalan_gun + " g\xFCn ge\xE7ti"}</small>` : ""}</div>
+    <div><small>Yaz\u0131l\u0131m lisans\u0131</small><b>${esc(lisans.firma)}</b><small>s\xFCresiz \xB7 firmaya aittir</small></div>
+    <div><small>Bulut hizmeti (y\u0131ll\u0131k)</small><b>${lisans.bitis ? tarih(lisans.bitis) : "S\xFCresiz"}</b><span class="lisans-rozet ${rozet[1]}">${rozet[0]}</span>${lisans.bitis ? ` <small style="display:inline">${lisans.kalan_gun >= 0 ? lisans.kalan_gun + " g\xFCn kald\u0131" : -lisans.kalan_gun + " g\xFCn ge\xE7ti"}</small>` : ""}</div>
+    <div><small>Bak\u0131m (2 ayl\u0131k)</small><b>${lisans.bakim_bitis ? tarih(lisans.bakim_bitis) : "\u2013"}</b>${bakimRozet ? `<span class="lisans-rozet ${bakimRozet[1]}">${bakimRozet[0]}</span>` : ""}</div>
+    <div><small>Kullan\u0131lan bulut alan\u0131</small><b>${alan}</b><small>veritaban\u0131 ve dosyalar</small></div>
     <div><small>Kullan\u0131c\u0131</small><b>${lisans.kullanici_sayisi}${lisans.kullanici_limiti ? " / " + lisans.kullanici_limiti : ""}</b><small>${lisans.kullanici_limiti ? "aktif / izin verilen" : "s\u0131n\u0131rs\u0131z"}</small></div>
     <div><small>Destek</small><b style="font-size:15px">${esc(lisans.iletisim)}</b></div>`;
   const bayi = lisans.kaynak === "bayi";
-  $("pr-lisans-kaynak").innerHTML = bayi ? `Bu lisans <b>POS\u0130M bayi panelinden</b> y\xF6netiliyor (lisans no ${lisans.bayi_lisans_no || "\u2013"}). S\xFCre ve kullan\u0131c\u0131 s\u0131n\u0131r\u0131 yar\u0131m saatte bir oradan al\u0131n\u0131r${lisans.son_esitleme ? `; son alma: ${new Date(lisans.son_esitleme).toLocaleString("tr-TR")}` : ""}.${lisans.esitleme_hata ? ` <span style="color:var(--hata)">Son denemede bayiye ula\u015F\u0131lamad\u0131; son bilinen lisans ge\xE7erli.</span>` : ""}` : "Bu lisans program i\xE7inden y\xF6netiliyor.";
+  $("pr-lisans-kaynak").innerHTML = bayi ? `Bulut hizmeti ve bak\u0131m <b>POS\u0130M bayi panelinden</b> y\xF6netiliyor (lisans no ${lisans.bayi_lisans_no || "\u2013"}). S\xFCreler yar\u0131m saatte bir oradan al\u0131n\u0131r${lisans.son_esitleme ? `; son alma: ${new Date(lisans.son_esitleme).toLocaleString("tr-TR")}` : ""}.${lisans.esitleme_hata ? ` <span style="color:var(--hata)">Son denemede bayiye ula\u015F\u0131lamad\u0131; son bilinen lisans ge\xE7erli.</span>` : ""}` : "Bu lisans program i\xE7inden y\xF6netiliyor.";
   $("pr-lisans-yenile").classList.toggle("gizli", !bayi);
 }
 async function lisansYenile(dugme) {
