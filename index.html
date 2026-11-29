@@ -5417,6 +5417,100 @@ label:has(#k-toplam) > span {
 .cekmece .giris-kart {
   max-width: none;
 }
+#ku-param:not(.gizli) {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.pr-icerik {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+.pr-icerik > .kart {
+  margin: 0;
+}
+.pr-menu {
+  position: sticky;
+  top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--kart);
+  border: 1px solid var(--cizgi);
+  border-radius: 16px;
+  padding: 8px;
+}
+.pr-menu button {
+  text-align: left;
+  border: 0;
+  background: transparent;
+  border-radius: 11px;
+  padding: 10px 12px;
+  cursor: pointer;
+  color: var(--yazi);
+  font: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.pr-menu button b {
+  font-size: 15px;
+}
+.pr-menu button small {
+  color: var(--soluk);
+  font-size: 12px;
+}
+.pr-menu button:hover {
+  background: color-mix(in srgb, var(--yesil) 6%, transparent);
+}
+.pr-menu button.aktif {
+  background: var(--yesil);
+  color: #fff;
+}
+.pr-menu button.aktif small {
+  color: rgba(255, 255, 255, .75);
+}
+.pr-menu .pr-menu-posim {
+  margin-top: 6px;
+  border-top: 1px solid var(--cizgi);
+  border-radius: 0 0 11px 11px;
+}
+.pgrup-gizli {
+  display: none !important;
+}
+#pr-menu button {
+  align-items: flex-start;
+  justify-content: flex-start;
+  text-align: left;
+  min-height: 0;
+  box-shadow: none;
+}
+@media (max-width: 900px) {
+  #ku-param:not(.gizli) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pr-menu {
+    position: static;
+    flex-direction: row;
+    overflow-x: auto;
+    padding: 6px;
+  }
+  .pr-menu button {
+    flex: none;
+    padding: 8px 12px;
+  }
+  .pr-menu button small {
+    display: none;
+  }
+  .pr-menu .pr-menu-posim {
+    margin-top: 0;
+    border-top: 0;
+    border-radius: 11px;
+  }
+}
 .lisans-serit {
   margin: 0 0 14px;
   padding: 12px 16px;
@@ -6585,7 +6679,22 @@ button.kaydedildi {
 
       <!-- PARAMETRELER -->
       <div id="ku-param" class="gizli">
-        <div class="kart" id="pr-yazici-kart">
+        <nav class="pr-menu" id="pr-menu" aria-label="Parametre bölümleri">
+          <button type="button" data-pgrup-ac="yazici"><b>Yazıcı ve etiket</b><small>Bu bilgisayarın yazıcısı, QR, şablonlar</small></button>
+          <button type="button" data-pgrup-ac="uretim"><b>Üretim ve analiz</b><small>Üretim akışı, analiz tuşları</small></button>
+          <button type="button" data-pgrup-ac="dara"><b>Dara entegrasyonu</b><small>Şube cari kodları, faturalar</small></button>
+          <button type="button" data-pgrup-ac="gorunum"><b>Firma görünümü</b><small>Logo ve giriş görseli</small></button>
+          <button type="button" data-pgrup-ac="posim" class="pr-menu-posim"><b>🔒 POSİM</b><small>Lisans, verileri sıfırlama</small></button>
+        </nav>
+        <div data-pgrup="posim-kilit" class="kart pr-kilit">
+          <h3 style="margin:0 0 4px">POSİM bölümü</h3>
+          <p class="aciklama">Lisans ve verileri sıfırlama yalnızca POSİM yetkilisi içindir. Devam etmek için POSİM şifresini girin.</p>
+          <form id="pr-posim-form" class="satir" style="gap:8px;align-items:flex-end;flex-wrap:wrap;margin-top:10px">
+            <label style="flex:1;min-width:220px;max-width:340px"><span>POSİM şifresi</span><input id="pr-posim-sifre" type="password" autocomplete="off"></label>
+            <button class="btn" type="submit">Aç</button>
+          </form>
+        </div>
+        <div data-pgrup="yazici" class="kart" id="pr-yazici-kart">
           <h3 style="margin:0 0 4px">Bu bilgisayarın yazıcısı</h3>
           <p class="aciklama">Bir kez ayarlanır, bu bilgisayarda kalır. Etiketler iş ekranlarından bu ayarla basılır.</p>
           <div class="grid">
@@ -6597,7 +6706,7 @@ button.kaydedildi {
             <button type="button" class="btn ikincil son-etiket-dugme" onclick="sonEtiketKaydet()">Son etiket işini dosyaya kaydet</button>
           </div>
         </div>
-        <div class="kart">
+        <div data-pgrup="uretim" class="kart">
           <h3 style="margin:0 0 4px">Üretim akışı ve analiz</h3>
           <p class="aciklama">İşletmenin çalışma şekline göre seçin. Değişiklik herkesin ekranına bir sonraki açılışta yansır.</p>
           <div class="akis-secim" id="pr-akis">
@@ -6611,7 +6720,7 @@ button.kaydedildi {
           <p class="aciklama" style="margin-top:8px">Analizi yalnızca <b>gıda mühendisi</b> ve <b>yönetici</b> girer. Başka birinin girmesi gerekirse Kişiler ve yetkiler'den ona “Analiz” ekranını açın.</p>
           <div class="satir" style="margin-top:12px"><button class="btn" type="button" id="pr-akis-kaydet">Kaydet</button></div>
         </div>
-        <div class="kart">
+        <div data-pgrup="yazici" class="kart">
           <h3 style="margin:0 0 4px">Genel</h3>
           <p class="aciklama">QR kodlar her telefonun kamerasıyla okunacak şekilde basılır: çevresinde 4 kare beyaz boşluk bırakılır, kareler yazıcının nokta boyuna oturtulur, mümkün olan en küçük kod kullanılır.</p>
           <div class="grid">
@@ -6625,7 +6734,7 @@ button.kaydedildi {
           <div class="satir" style="margin-top:12px"><button class="btn" type="button" id="pr-genel-kaydet">Genel ayarları kaydet</button></div>
         </div>
 
-        <div class="kart" id="pr-dara-kart">
+        <div data-pgrup="dara" class="kart" id="pr-dara-kart">
           <h3 style="margin:0 0 4px">Dara entegrasyonu · sevkiyat faturası</h3>
           <p class="aciklama">Şubeye giden sevkiyat <b>yola çıkınca</b> Dara'ya o şubenin carisine satış faturası olarak yazılır: her mamul kendi Dara stok koduyla, miktar <b>tepsi adedi</b>, fiyat Dara stok kartından. Yazmayı POSİM Entegratör yapar.</p>
           <div id="pr-dara-subeler"></div>
@@ -6638,13 +6747,14 @@ button.kaydedildi {
           <div id="pr-dara-liste"></div>
         </div>
 
-        <div class="kart" id="pr-lisans-kart">
+        <div data-pgrup="posim" class="kart" id="pr-lisans-kart">
           <h3 style="margin:0 0 4px">Lisans</h3>
           <div id="pr-lisans-ozet" class="lisans-ozet"></div>
-          <div class="satir" style="margin-top:12px"><button class="btn ikincil" type="button" id="pr-lisans-duzenle">Lisansı düzenle (POSİM)</button></div>
+          <p class="aciklama" id="pr-lisans-kaynak" style="margin:10px 0 0"></p>
+          <div class="satir" style="margin-top:12px;gap:8px;flex-wrap:wrap"><button class="btn" type="button" id="pr-lisans-yenile">Bayiden yenile</button><button class="btn ikincil" type="button" id="pr-lisans-duzenle">Lisansı düzenle (POSİM)</button></div>
         </div>
 
-        <div class="kart tehlike-kart" id="pr-sifirla-kart">
+        <div data-pgrup="posim" class="kart tehlike-kart" id="pr-sifirla-kart">
           <h3 style="margin:0 0 4px">Verileri sıfırla · canlıya geçiş</h3>
           <p class="aciklama">Deneme döneminde girilen bütün kayıtları siler: mal kabuller, partiler, etiketler, üretime verilenler, yarı mamuller, tepsiler, oda kabulleri, sevkiyatlar, siparişler, sayımlar, analizler, Dara fatura kuyruğu ve okunan iş emirleri. <b>Geri alınamaz.</b> Etiket şablonları, ayarlar, yazıcı ayarları, lisans ve Dara entegratör anahtarı kalır.</p>
           <div class="sifirla-secim">
@@ -6656,7 +6766,7 @@ button.kaydedildi {
           <div id="sf-sonuc"></div>
         </div>
 
-        <div class="kart">
+        <div data-pgrup="gorunum" class="kart">
           <h3 style="margin:0 0 4px">Firma görünümü</h3>
           <p class="aciklama">Uygulama Koçak Baklava logosu ve baklava fotoğrafıyla gelir. Başka bir logo ya da fotoğraf yüklenirse bütün bilgisayar ve telefonlarda onlar görünür; “Kaldır” ile uygulamanınkine dönülür.</p>
           <div class="marka-yukle">
@@ -6667,12 +6777,12 @@ button.kaydedildi {
           </div>
         </div>
 
-        <div class="kart">
+        <div data-pgrup="yazici" class="kart">
           <div class="satir" style="justify-content:space-between;margin-bottom:10px"><h3 style="margin:0">Etiket şablonları</h3><button class="btn kucuk ikincil" type="button" id="pr-yeni">+ Yeni şablon</button></div>
           <div id="pr-sablon-liste"></div>
         </div>
 
-        <form id="pr-form" class="kart gizli">
+        <form data-pgrup="yazici" id="pr-form" class="kart gizli">
           <h3 style="margin:0 0 12px" id="pr-form-baslik">Şablon</h3>
           <input type="hidden" id="pr-id">
           <div class="pr-duzen">
@@ -6706,7 +6816,7 @@ button.kaydedildi {
           </div>
         </form>
 
-        <div class="kart">
+        <div data-pgrup="yazici" class="kart">
           <h3 style="margin:0 0 4px">Ürüne göre etiket</h3>
           <p class="aciklama">Her hammadde ve mamul için hangi etiketin basılacağını seçin. Seçim anında kaydedilir. “Varsayılan” seçili olanlar genel ayardaki etiketi kullanır.</p>
           <div class="pr-urun-kap">
@@ -6997,7 +7107,7 @@ function aksiyonlariUsteAl() {
   }
 }
 aksiyonlariUsteAl();
-const SURUM = /^\d/.test("0.41.0") ? "0.41.0" : "geli\u015Ftirme";
+const SURUM = /^\d/.test("0.42.0") ? "0.42.0" : "geli\u015Ftirme";
 document.querySelectorAll(".surum-yazi").forEach((e) => {
   e.textContent = "S\xFCr\xFCm " + SURUM;
 });
@@ -13284,12 +13394,39 @@ function lisansKartCiz() {
     <div><small>Biti\u015F</small><b>${lisans.bitis ? tarih(lisans.bitis) : "S\xFCresiz"}</b>${lisans.bitis ? `<small>${lisans.kalan_gun >= 0 ? lisans.kalan_gun + " g\xFCn kald\u0131" : -lisans.kalan_gun + " g\xFCn ge\xE7ti"}</small>` : ""}</div>
     <div><small>Kullan\u0131c\u0131</small><b>${lisans.kullanici_sayisi}${lisans.kullanici_limiti ? " / " + lisans.kullanici_limiti : ""}</b><small>${lisans.kullanici_limiti ? "aktif / izin verilen" : "s\u0131n\u0131rs\u0131z"}</small></div>
     <div><small>Destek</small><b style="font-size:15px">${esc(lisans.iletisim)}</b></div>`;
+  const bayi = lisans.kaynak === "bayi";
+  $("pr-lisans-kaynak").innerHTML = bayi ? `Bu lisans <b>POS\u0130M bayi panelinden</b> y\xF6netiliyor (lisans no ${lisans.bayi_lisans_no || "\u2013"}). S\xFCre ve kullan\u0131c\u0131 s\u0131n\u0131r\u0131 yar\u0131m saatte bir oradan al\u0131n\u0131r${lisans.son_esitleme ? `; son alma: ${new Date(lisans.son_esitleme).toLocaleString("tr-TR")}` : ""}.${lisans.esitleme_hata ? ` <span style="color:var(--hata)">Son denemede bayiye ula\u015F\u0131lamad\u0131; son bilinen lisans ge\xE7erli.</span>` : ""}` : "Bu lisans program i\xE7inden y\xF6netiliyor.";
+  $("pr-lisans-yenile").classList.toggle("gizli", !bayi);
 }
+async function lisansYenile(dugme) {
+  if (dugme) {
+    dugme.disabled = true;
+    dugme.textContent = "Al\u0131n\u0131yor\u2026";
+  }
+  const { data, error } = await sb.rpc("lisans_yenile");
+  if (dugme) {
+    dugme.disabled = false;
+    dugme.textContent = dugme.dataset.yazi || "Bayiden yenile";
+  }
+  if (error) {
+    bildir(hataMesaji(error), true);
+    return null;
+  }
+  lisans = data;
+  await lisansDenetle();
+  lisansKartCiz();
+  return data;
+}
+$("pr-lisans-yenile").onclick = async (ev) => {
+  const d = await lisansYenile(ev.currentTarget);
+  if (d) bildir(d.durum === "doldu" ? "Bayide lisans h\xE2l\xE2 kapal\u0131 ya da s\xFCresi dolmu\u015F." : "Lisans bayiden al\u0131nd\u0131.", d.durum === "doldu");
+};
 function lisansFormAc() {
   var _a;
   const l = lisans || {};
+  const bayi = l.kaynak === "bayi";
   modalAc("Lisans\u0131 d\xFCzenle \xB7 POS\u0130M", `
-    <p class="aciklama" style="margin-top:0">Bu alan yaln\u0131zca POS\u0130M i\xE7indir. De\u011Fi\u015Fiklik POS\u0130M lisans koduyla kaydedilir; firman\u0131n y\xF6neticisi de bu kod olmadan lisans\u0131 de\u011Fi\u015Ftiremez.</p>
+    <p class="aciklama" style="margin-top:0">Bu alan yaln\u0131zca POS\u0130M i\xE7indir. De\u011Fi\u015Fiklik POS\u0130M \u015Fifresiyle kaydedilir; firman\u0131n y\xF6neticisi bu \u015Fifre olmadan lisans\u0131 de\u011Fi\u015Ftiremez.${bayi ? " <b>S\xFCre, t\xFCr ve kullan\u0131c\u0131 s\u0131n\u0131r\u0131 bayi panelinden y\xF6netiliyor</b>; burada yaln\u0131z firma ad\u0131, destek telefonu ve not de\u011Fi\u015Fir." : ""}</p>
     <div class="grid">
       <label>Firma <input id="li-firma" value="${esc(l.firma || "")}"></label>
       <label>Lisans t\xFCr\xFC <select id="li-tur">${Object.entries(LISANS_TUR).map(([k, v]) => `<option value="${k}"${k === l.tur ? " selected" : ""}>${v}</option>`).join("")}</select></label>
@@ -13299,13 +13436,16 @@ function lisansFormAc() {
       <label>Destek / ileti\u015Fim <input id="li-iletisim" value="${esc(l.iletisim || "")}" placeholder="POS\u0130M Yaz\u0131l\u0131m \xB7 0 5xx xxx xx xx"></label>
     </div>
     <label style="margin-top:10px">Not <input id="li-not" value="${esc(l.aciklama || "")}"></label>
-    <label style="margin-top:10px">POS\u0130M lisans kodu <input id="li-kod" autocomplete="off" spellcheck="false" autocapitalize="characters" placeholder="PSM-XXXX-XXXX-XXXX"></label>
+    <label style="margin-top:10px"${posimSifre ? " hidden" : ""}>POS\u0130M \u015Fifresi <input id="li-kod" type="password" autocomplete="off" value="${esc(posimSifre)}"></label>
     <div class="satir" style="justify-content:flex-end;margin-top:14px"><button class="btn" type="button" id="li-kaydet">Lisans\u0131 kaydet</button></div>`);
   const turDegis = () => {
-    $("li-bitis").disabled = $("li-tur").value === "surekli";
+    $("li-bitis").disabled = bayi || $("li-tur").value === "surekli";
   };
   $("li-tur").onchange = turDegis;
   turDegis();
+  if (bayi) ["li-tur", "li-ek", "li-limit"].forEach((id) => {
+    $(id).disabled = true;
+  });
   $("li-kaydet").onclick = async () => {
     const b = $("li-kaydet");
     b.disabled = true;
@@ -13329,7 +13469,17 @@ function lisansFormAc() {
   };
 }
 $("pr-lisans-duzenle").onclick = lisansFormAc;
-$("lisans-kilit-posim").onclick = () => {
+$("lisans-kilit-posim").dataset.yazi = "Lisans\u0131 yenile (POS\u0130M)";
+$("lisans-kilit-posim").onclick = async (ev) => {
+  if (lisans && lisans.kaynak === "bayi") {
+    const d = await lisansYenile(ev.currentTarget);
+    if (d && d.durum !== "doldu") {
+      bildir("Lisans yenilendi.");
+      return;
+    }
+    bildir("Bayi panelinde lisans h\xE2l\xE2 kapal\u0131 ya da s\xFCresi dolmu\u015F.", true);
+    return;
+  }
   lisansFormAc();
 };
 function kullaniciSiniriAsildi(eklenecek = 1) {
@@ -13338,6 +13488,52 @@ function kullaniciSiniriAsildi(eklenecek = 1) {
   bildir(`Lisans\u0131n\u0131z en fazla ${lisans.kullanici_limiti} aktif kullan\u0131c\u0131ya izin veriyor (\u015Fu an ${lisans.kullanici_sayisi}). Kullan\u0131lmayan birini kapat\u0131n ya da POS\u0130M ile g\xF6r\xFC\u015F\xFCn.`, true);
   return true;
 }
+let posimSifre = "";
+(function prDuzenle() {
+  const kap = $("ku-param");
+  const ic = document.createElement("div");
+  ic.className = "pr-icerik";
+  kap.querySelectorAll(":scope > [data-pgrup]").forEach((k) => ic.appendChild(k));
+  kap.appendChild(ic);
+})();
+function prGrupAc(g) {
+  if (!document.querySelector(`[data-pgrup-ac="${g}"]`)) g = "yazici";
+  try {
+    localStorage.setItem("prGrup", g);
+  } catch (e) {
+  }
+  document.querySelectorAll("#pr-menu [data-pgrup-ac]").forEach((b) => b.classList.toggle("aktif", b.dataset.pgrupAc === g));
+  const goster = g === "posim" && !posimSifre ? "posim-kilit" : g;
+  document.querySelectorAll("#ku-param [data-pgrup]").forEach((k) => k.classList.toggle("pgrup-gizli", k.dataset.pgrup !== goster));
+  if (goster === "posim-kilit") setTimeout(() => $("pr-posim-sifre").focus(), 50);
+  if (g === "posim" && posimSifre) lisansDenetle().then(lisansKartCiz);
+}
+$("pr-menu").addEventListener("click", (ev) => {
+  const b = ev.target.closest("[data-pgrup-ac]");
+  if (b) prGrupAc(b.dataset.pgrupAc);
+});
+$("pr-posim-form").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  const kod = $("pr-posim-sifre").value;
+  if (!kod) return;
+  const { data, error } = await sb.rpc("posim_sifre_dogru", { p_kod: kod });
+  if (error) return bildir(hataMesaji(error), true);
+  if (!data) {
+    $("pr-posim-sifre").value = "";
+    return bildir("POS\u0130M \u015Fifresi yanl\u0131\u015F.", true);
+  }
+  posimSifre = kod;
+  $("pr-posim-sifre").value = "";
+  prGrupAc("posim");
+});
+prGrupAc((() => {
+  try {
+    const g = localStorage.getItem("prGrup");
+    return g === "posim" ? "yazici" : g || "yazici";
+  } catch (e) {
+    return "yazici";
+  }
+})());
 const sfDurum = () => {
   $("sf-dugme").disabled = $("sf-onay").value.trim() !== "SIFIRLA";
 };
@@ -13347,7 +13543,7 @@ $("sf-dugme").onclick = async () => {
   const b = $("sf-dugme");
   b.disabled = true;
   b.textContent = "Siliniyor\u2026";
-  const { data, error } = await sb.rpc("veri_sifirla", { p_onay: "SIFIRLA", p_tanimlar: $("sf-tanimlar").checked, p_kullanicilar: $("sf-kullanicilar").checked });
+  const { data, error } = await sb.rpc("veri_sifirla", { p_onay: "SIFIRLA", p_tanimlar: $("sf-tanimlar").checked, p_kullanicilar: $("sf-kullanicilar").checked, p_kod: posimSifre });
   b.textContent = "Verileri s\u0131f\u0131rla";
   $("sf-onay").value = "";
   sfDurum();
