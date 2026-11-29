@@ -7250,7 +7250,7 @@ function aksiyonlariUsteAl() {
   }
 }
 aksiyonlariUsteAl();
-const SURUM = /^\d/.test("0.44.0") ? "0.44.0" : "geli\u015Ftirme";
+const SURUM = /^\d/.test("0.44.1") ? "0.44.1" : "geli\u015Ftirme";
 document.querySelectorAll(".surum-yazi").forEach((e) => {
   e.textContent = "S\xFCr\xFCm " + SURUM;
 });
@@ -13831,6 +13831,7 @@ async function basla(kullaniciId, email) {
   }
   $("kullanici").textContent = `${profil.ad || email} \xB7 ${rolAd[profil.rol] || profil.rol}`;
   const izin = ekranlariUygula();
+  await lisansDenetle();
   await Promise.all([urunleriYukle(), firmalariYukle(), sablonlariYukle(), subeleriYukle(), etiketAyarlariniYukle()]);
   kontrolHazirla();
   lisansDenetle();
