@@ -46,8 +46,19 @@ jobs:
           sed -i "s/versionCode 1$/versionCode ${{ github.run_number }}/; s/versionName \"1.0\"/versionName \"$SURUM\"/" android/app/build.gradle
           grep -E 'versionCode|versionName|applicationId' android/app/build.gradle
 
+      # İmza anahtarı depoda DEĞİL: GitHub > Settings > Secrets and variables > Actions
+      # KOCAK_KEYSTORE_B64 (anahtar dosyasının base64 hali) ve KOCAK_KEYSTORE_PASS (şifresi)
+      - name: İmza anahtarını hazırla
+        env:
+          KOCAK_KEYSTORE_B64: ${{ secrets.KOCAK_KEYSTORE_B64 }}
+        run: |
+          if [ -z "$KOCAK_KEYSTORE_B64" ]; then echo "::error::KOCAK_KEYSTORE_B64 gizli değeri tanımlı değil"; exit 1; fi
+          echo "$KOCAK_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/kocak.jks"
+
       # Üç ayrı uygulama: Depo, Baklava Odası, Şube. Her biri sayfayı kendi kipinde açar.
       - name: Üç uygulamayı derle ve imzala
+        env:
+          KOCAK_KEYSTORE_PASS: ${{ secrets.KOCAK_KEYSTORE_PASS }}
         run: |
           BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
           mkdir -p cikti
@@ -61,10 +72,11 @@ jobs:
             grep app_name $S; grep applicationId android/app/build.gradle; grep -o '"url": "[^"]*"' android/app/src/main/assets/capacitor.config.json
             (cd android && chmod +x gradlew && ./gradlew assembleRelease --no-daemon -q)
             $BT/zipalign -p -f 4 android/app/build/outputs/apk/release/app-release-unsigned.apk hizali.apk
-            $BT/apksigner sign --ks imza/kocak.jks --ks-key-alias kocak --ks-pass pass:KocakIzl2026 --key-pass pass:KocakIzl2026 --out cikti/$DOSYA.apk hizali.apk
+            $BT/apksigner sign --ks "$RUNNER_TEMP/kocak.jks" --ks-key-alias kocak --ks-pass env:KOCAK_KEYSTORE_PASS --key-pass env:KOCAK_KEYSTORE_PASS --out cikti/$DOSYA.apk hizali.apk
             $BT/apksigner verify cikti/$DOSYA.apk
           done
           ls -la cikti
+          rm -f "$RUNNER_TEMP/kocak.jks"
 
       - uses: actions/upload-artifact@v4
         with:

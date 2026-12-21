@@ -58,6 +58,10 @@
   var MARKA = '<div class="marka"><h2>Koçak Baklava</h2><p>Gaziantep’in ustalık geleneğiyle, her gün taze üretilir. Her tepsi üretimden şubeye kadar kayıt altındadır.</p></div>';
   function ciz(r) {
     var s = document.getElementById('sayfa');
+    if (r && (r.cok_sorgu || (r.bulundu === undefined && r.message))) {
+      s.innerHTML = '<div class="yukleniyor">Kısa sürede çok sayıda sorgu yapıldı. Lütfen birkaç dakika sonra tekrar deneyin.</div>';
+      return;
+    }
     if (!r || !r.bulundu) {
       document.body.className = 'yok';
       s.innerHTML = ust(CARPI, 'KAYIT YOK') + '<div class="kart"><h1>Bu kod kayıtlarımızda yok</h1><p class="alt">Okuttuğunuz kod Koçak Baklava kayıtlarında bulunamadı. Ürün orijinal olmayabilir.</p>' +
